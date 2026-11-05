@@ -269,12 +269,14 @@ if "selected_movie_id" not in st.session_state:
 
 
 def navigate_to(page_name: str, movie_id: Optional[int] = None) -> None:
-    """Safely transition to another page and optional movie target in Streamlit."""
-    st.session_state.nav_radio = page_name
+    """Callback to safely transition to another page and optional movie target in Streamlit."""
+    try:
+        st.session_state.nav_radio = page_name
+    except Exception:
+        pass
     st.session_state.active_page = page_name
     if movie_id is not None:
         st.session_state.selected_movie_id = int(movie_id)
-    st.rerun()
 
 
 # -----------------------------------------------------------------------------
@@ -333,27 +335,27 @@ def render_movie_card_html(movie: Dict[str, Any], show_reason: bool = False, sco
     if show_reason and "reason" in movie:
         reason_html = f'<div style="font-size:0.75rem; color:#94a3b8; margin-top:0.4rem; line-height:1.2;">💡 {html.escape(str(movie["reason"]))}</div>'
 
-    card_html = f"""
-    <div class="movie-card">
-        <div class="poster-box" style="background: {gradient};">
-            <div style="font-size:1.8rem; margin-bottom:auto;">🎬</div>
-            <div style="font-weight:700; font-size:1rem; color:#ffffff; text-shadow:0 2px 4px rgba(0,0,0,0.8); line-height:1.2;">
-                {title}
-            </div>
-            <div style="font-size:0.8rem; color:#e2e8f0; opacity:0.9; margin-top:2px;">
-                {year_str}
-            </div>
-        </div>
-        <div>
-            <div style="margin-bottom:0.4rem;">{pills}</div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.3rem;">
-                <span class="badge-rating">⭐ {rating:.1f} <span style="font-size:0.7rem; opacity:0.8; margin-left:3px;">({rating_count})</span></span>
-                {score_tag}
-            </div>
-            {reason_html}
-        </div>
-    </div>
-    """
+    card_html = (
+        f'<div class="movie-card">'
+        f'<div class="poster-box" style="background: {gradient};">'
+        f'<div style="font-size:1.8rem; margin-bottom:auto;">🎬</div>'
+        f'<div style="font-weight:700; font-size:1rem; color:#ffffff; text-shadow:0 2px 4px rgba(0,0,0,0.8); line-height:1.2;">'
+        f'{title}'
+        f'</div>'
+        f'<div style="font-size:0.8rem; color:#e2e8f0; opacity:0.9; margin-top:2px;">'
+        f'{year_str}'
+        f'</div>'
+        f'</div>'
+        f'<div>'
+        f'<div style="margin-bottom:0.4rem;">{pills}</div>'
+        f'<div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.3rem;">'
+        f'<span class="badge-rating">⭐ {rating:.1f} <span style="font-size:0.7rem; opacity:0.8; margin-left:3px;">({rating_count})</span></span>'
+        f'{score_tag}'
+        f'</div>'
+        f'{reason_html}'
+        f'</div>'
+        f'</div>'
+    )
     return card_html
 
 
@@ -460,8 +462,13 @@ if st.session_state.active_page == "Home":
             for idx, movie in enumerate(results):
                 with cols[idx % 4]:
                     st.markdown(render_movie_card_html(movie), unsafe_allow_html=True)
-                    if st.button("Explore Movie", key=f"btn_explore_{movie['movieId']}", use_container_width=True):
-                        navigate_to("Movie Details", movie["movieId"])
+                    st.button(
+                        "Explore Movie",
+                        key=f"btn_explore_{movie['movieId']}",
+                        on_click=navigate_to,
+                        args=("Movie Details", movie["movieId"]),
+                        use_container_width=True,
+                    )
         else:
             st.info("No matching movies found. Try another search query.")
         st.markdown("---")
@@ -482,8 +489,12 @@ if st.session_state.active_page == "Home":
         )
     with col_cta2:
         st.write("")
-        if st.button("🚀 Go to For You", use_container_width=True):
-            navigate_to("For You")
+        st.button(
+            "🚀 Go to For You",
+            on_click=navigate_to,
+            args=("For You",),
+            use_container_width=True,
+        )
 
     # Section 1: Most Popular Movies
     st.markdown("### 🔥 Most Popular Movies")
@@ -493,8 +504,13 @@ if st.session_state.active_page == "Home":
     for idx, movie in enumerate(popular_movies):
         with pop_cols[idx % 4]:
             st.markdown(render_movie_card_html(movie), unsafe_allow_html=True)
-            if st.button("View Details", key=f"pop_{movie['movieId']}", use_container_width=True):
-                navigate_to("Movie Details", movie["movieId"])
+            st.button(
+                "View Details",
+                key=f"pop_{movie['movieId']}",
+                on_click=navigate_to,
+                args=("Movie Details", movie["movieId"]),
+                use_container_width=True,
+            )
 
     st.markdown("---")
 
@@ -508,8 +524,13 @@ if st.session_state.active_page == "Home":
     for idx, movie in enumerate(highest_rated):
         with high_cols[idx % 4]:
             st.markdown(render_movie_card_html(movie), unsafe_allow_html=True)
-            if st.button("View Details", key=f"high_{movie['movieId']}", use_container_width=True):
-                navigate_to("Movie Details", movie["movieId"])
+            st.button(
+                "View Details",
+                key=f"high_{movie['movieId']}",
+                on_click=navigate_to,
+                args=("Movie Details", movie["movieId"]),
+                use_container_width=True,
+            )
 
 
 # -----------------------------------------------------------------------------
@@ -548,8 +569,13 @@ elif st.session_state.active_page == "Discover Movies":
                 st.markdown(render_movie_card_html(movie), unsafe_allow_html=True)
                 btn_col1, btn_col2 = st.columns(2)
                 with btn_col1:
-                    if st.button("Inspect", key=f"disc_insp_{movie['movieId']}", use_container_width=True):
-                        navigate_to("Movie Details", movie["movieId"])
+                    st.button(
+                        "Inspect",
+                        key=f"disc_insp_{movie['movieId']}",
+                        on_click=navigate_to,
+                        args=("Movie Details", movie["movieId"]),
+                        use_container_width=True,
+                    )
                 with btn_col2:
                     is_fav = movie["movieId"] in st.session_state.user_favorites
                     label = "❤️ Favorited" if is_fav else "🤍 Favorite"
@@ -700,8 +726,13 @@ elif st.session_state.active_page == "For You":
         for idx, rec in enumerate(recommendations):
             with rec_cols[idx % 4]:
                 st.markdown(render_movie_card_html(rec, show_reason=True), unsafe_allow_html=True)
-                if st.button("Inspect Movie", key=f"rec_insp_{rec['movieId']}", use_container_width=True):
-                    navigate_to("Movie Details", rec["movieId"])
+                st.button(
+                    "Inspect Movie",
+                    key=f"rec_insp_{rec['movieId']}",
+                    on_click=navigate_to,
+                    args=("Movie Details", rec["movieId"]),
+                    use_container_width=True,
+                )
 
 
 # -----------------------------------------------------------------------------
@@ -817,8 +848,13 @@ elif st.session_state.active_page == "Movie Details":
             for idx, s_movie in enumerate(similar_movies):
                 with sim_cols[idx % 4]:
                     st.markdown(render_movie_card_html(s_movie, show_reason=True), unsafe_allow_html=True)
-                    if st.button("Explore", key=f"sim_exp_{s_movie['movieId']}", use_container_width=True):
-                        navigate_to("Movie Details", s_movie["movieId"])
+                    st.button(
+                        "Explore",
+                        key=f"sim_exp_{s_movie['movieId']}",
+                        on_click=navigate_to,
+                        args=("Movie Details", s_movie["movieId"]),
+                        use_container_width=True,
+                    )
 
 
 # -----------------------------------------------------------------------------
