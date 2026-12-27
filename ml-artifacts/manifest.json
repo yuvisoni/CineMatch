@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-26T11:09:27.541872+00:00",
+  "dataset": "MovieLens Latest Small",
+  "counts": {
+    "movies": 9742,
+    "ratedMovies": 9724,
+    "users": 610,
+    "ratings": 100836,
+    "genres": 19,
+    "tfidfFeatures": 10000
+  },
+  "modelDimensions": {
+    "tfidfMaxFeatures": 10000,
+    "tfidfNgramRange": [
+      1,
+      2
+    ],
+    "svdFactors": 50,
+    "svdEpochs": 25
+  },
+  "totalBytes": 10450988,
+  "artifacts": {
+    "catalog.json": {
+      "path": "ml-artifacts/catalog.json",
+      "bytes": 3004870,
+      "sha256": "5221b6137d105628c16ba90b2d9d7eacd7db58774b8759e8e6b800515716b55b",
+      "format": "json"
+    },
+    "tfidf.json": {
+      "path": "ml-artifacts/tfidf.json",
+      "bytes": 1928019,
+      "sha256": "3ad22d48c00c522c0153b8cf4aacbff1352de822086c6e2cf711b425e96ca6d5",
+      "format": "json"
+    },
+    "svd.json": {
+      "path": "ml-artifacts/svd.json",
+      "bytes": 266517,
+      "sha256": "e9bf37d88b6a44f00bf95bf1fd5a05465a3883f243fd612fa58383ed92dfbfcf",
+      "format": "json"
+    },
+    "svd_factors.bin": {
+      "path": "ml-artifacts/svd_factors.bin",
+      "bytes": 4133600,
+      "sha256": "e5224ff520ce4f4174cfe0fe9972c0d8087bc5bb2af78594d5b626c61c2bd905",
+      "format": "binary-float64-le"
+    },
+    "user_history.json": {
+      "path": "ml-artifacts/user_history.json",
+      "bytes": 1116893,
+      "sha256": "faaf1bc8f29bdd9470f4e43e03f3219b41ce4bb7de5495c3a0a59140b2894b4e",
+      "format": "json"
+    },
+    "evaluation_results.json": {
+      "path": "models/evaluation_results.json",
+      "bytes": 1089,
+      "sha256": "b42cc305531b223363086df544bb80ee643f594dedccd6a4c8bb46ba3ec0d1f7",
+      "format": "json"
+    }
+  }
+}

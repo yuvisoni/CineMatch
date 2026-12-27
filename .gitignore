@@ -14,8 +14,6 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
 parts/
 sdist/
 var/
@@ -25,8 +23,12 @@ share/python-wheels/
 .installed.cfg
 *.egg
 
-# Virtual environments
+# Virtual environments & environment variables
 .env
+.env.*
+.env*.local
+!.env.example
+.venv/
 .venv
 env/
 venv/
@@ -34,14 +36,40 @@ ENV/
 env.bak/
 venv.bak/
 
+# Node.js / Next.js / Vercel
+node_modules/
+/.next/
+/out/
+.turbo/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
 # Streamlit local configurations
 .streamlit/secrets.toml
 
-# Testing & Coverage
+# Testing & Coverage & Browser Artifacts
 .pytest_cache/
 .coverage
 htmlcov/
 .tox/
+coverage/
+.nyc_output/
+.test-dist
+playwright-report
+test-results
+.lighthouseci
+tmp
+*.tmp
+*.bak
+*.orig
 
 # OS and Editor artifacts
 .DS_Store
@@ -49,6 +77,8 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+*.swo
+*~
 
 # Model artifacts and large data (optional rule, keeping small demo model if desired or ignoring large pickles)
 models/*.pkl
